@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banuba WebAR Lab</title>
+  </head>
+  <body>
+    <main>
+      <h1>Banuba WebAR Lab</h1>
+
+      <form id="controls">
+        <div class="actions">
+          <button id="start" type="submit" disabled>Start camera</button>
+          <button id="stop" type="button" disabled>Stop camera</button>
+        </div>
+      </form>
+      <p id="status" role="status">Camera is off.</p>
+
+      <div class="tabs" role="tablist" aria-label="WebAR demos">
+        <button id="background-tab" type="button" role="tab" aria-selected="true" aria-controls="background-panel">Background Removal</button>
+        <button id="tracking-tab" type="button" role="tab" aria-selected="false" aria-controls="tracking-panel" tabindex="-1">Face Tracking</button>
+      </div>
+      <section id="background-panel" role="tabpanel" aria-labelledby="background-tab" tabindex="0">
+        <p>Compare your live camera with a transparent cutout from the Virtual Background API.</p>
+        <div class="previews">
+          <section>
+            <h2>Original camera</h2>
+            <div class="preview"><video id="original" autoplay muted playsinline></video></div>
+          </section>
+          <section>
+            <h2>Background removed</h2>
+            <div class="preview checkerboard"><div id="cutout" class="output" hidden></div></div>
+          </section>
+        </div>
+        <p class="note">The checkerboard shows where the camera background is transparent.</p>
+      </section>
+      <section id="tracking-panel" role="tabpanel" aria-labelledby="tracking-tab" tabindex="0" hidden>
+        <p>Face the camera, then turn your head to see the mesh follow your face.</p>
+        <div class="preview tracking-preview"><div id="tracking-output" class="output" hidden></div></div>
+        <p id="tracking-status" class="note" role="status"></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
